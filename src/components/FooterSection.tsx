@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUp, ExternalLink, Megaphone, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Activity, ArrowUp, ExternalLink, Megaphone, Send } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   APP_INFO,
@@ -12,6 +13,49 @@ import { OFFICIAL_CREDITS } from "@/data/smoothcam";
 
 export default function FooterSection() {
   const { locale, t } = useLanguage();
+  const [visitorState, setVisitorState] = useState<{
+    configured: boolean;
+    count: number | null;
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const sessionKey = "smoothcam_counted_visit";
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = window.sessionStorage.getItem(sessionKey) === "1";
+    } catch {
+      alreadyCounted = false;
+    }
+
+    fetch("/api/visitors", {
+      method: alreadyCounted ? "GET" : "POST",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { configured?: boolean; count?: number | null } | null) => {
+        if (!active || !data) return;
+        if (data.configured && !alreadyCounted) {
+          try {
+            window.sessionStorage.setItem(sessionKey, "1");
+          } catch {
+            // Ignore storage restriction
+          }
+        }
+        setVisitorState({
+          configured: Boolean(data.configured),
+          count: typeof data.count === "number" ? data.count : null,
+        });
+      })
+      .catch(() => {
+        if (active) {
+          setVisitorState({ configured: false, count: null });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <footer
@@ -123,9 +167,31 @@ export default function FooterSection() {
 
         {/* Bottom Hairline Bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--footer-border)] pt-6 text-xs text-[var(--footer-muted)] sm:flex-row sm:items-center">
-          <span>
-            © 2026 {APP_INFO.fullName} — EllioWz &amp; AmiaXf
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              © 2026 {APP_INFO.fullName} — EllioWz &amp; AmiaXf
+            </span>
+            <span aria-hidden="true" className="opacity-40">
+              •
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-[var(--footer-fg)]">
+              <Activity className="h-3 w-3 text-emerald-400" />
+              {visitorState?.configured && visitorState.count !== null ? (
+                <span>
+                  {locale === "id" ? "Pengunjung" : "Visitors"}:{" "}
+                  {visitorState.count.toLocaleString(
+                    locale === "id" ? "id-ID" : "en-US"
+                  )}
+                </span>
+              ) : (
+                <span>
+                  {locale === "id"
+                    ? "Analytics: Vercel Web Analytics"
+                    : "Analytics: Vercel Web Analytics"}
+                </span>
+              )}
+            </span>
+          </div>
           <a
             href="#top"
             className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--footer-fg)] transition-colors hover:bg-white hover:text-black"
