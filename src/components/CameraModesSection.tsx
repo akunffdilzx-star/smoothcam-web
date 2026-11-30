@@ -73,7 +73,7 @@ export default function CameraModesSection() {
   return (
     <section
       id="mode-kamera"
-      className="relative mx-auto w-full max-w-7xl overflow-hidden px-4 py-14 sm:px-6 sm:py-20"
+      className="cv-auto relative mx-auto w-full max-w-7xl overflow-hidden px-4 py-14 sm:px-6 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -209,16 +209,16 @@ export default function CameraModesSection() {
 
             <div className="relative flex h-56 items-center justify-center overflow-hidden border border-white/20 bg-black">
               <div
-                className="wavy-warp absolute inset-0 transition-all duration-300"
+                className="absolute inset-0 transition-all duration-300"
                 style={{
-                  filter: `${blurPixels > 0 ? `blur(${blurPixels}px)` : "url(#wavy)"} ${
+                  filter: `${blurPixels > 0 ? `blur(${blurPixels}px)` : ""} ${
                     activeId === "filter" ? FILTER_CSS[filterIndex] : ""
-                  }`.trim(),
+                  }`.trim() || undefined,
                 }}
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_25%,rgba(204,255,0,0.52),transparent_40%),radial-gradient(circle_at_24%_70%,rgba(255,0,255,0.45),transparent_44%),radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.3),transparent_55%),linear-gradient(160deg,#0f0f0f_0%,#000000_100%)]" />
-                <div className="amoeba-blob absolute left-8 top-8 h-20 w-20 bg-[#CCFF00]/50 blur-md" />
-                <div className="amoeba-blob absolute bottom-8 right-10 h-24 w-24 bg-[#FF00FF]/45 blur-md" />
+                <div className="amoeba-blob absolute left-8 top-8 h-24 w-24 bg-[radial-gradient(circle,rgba(204,255,0,0.55)_0%,transparent_70%)]" />
+                <div className="amoeba-blob absolute bottom-8 right-10 h-28 w-28 bg-[radial-gradient(circle,rgba(255,0,255,0.5)_0%,transparent_70%)]" />
               </div>
 
               {activeId === "photo" && (
@@ -240,7 +240,7 @@ export default function CameraModesSection() {
               )}
 
               {activeId !== "photo" && (
-                <div className="relative z-10 flex flex-col items-center gap-2 border-2 border-white/40 bg-black/75 px-5 py-3.5 text-center backdrop-blur-md">
+                <div className="relative z-10 flex flex-col items-center gap-2 border-2 border-white/40 bg-black/85 px-5 py-3.5 text-center">
                   <div className="flex items-center gap-2">
                     <SpikyStar className="h-4 w-4 text-[#CCFF00]" />
                     <span className="font-mono text-xs font-extrabold tracking-wide text-white">

@@ -80,7 +80,7 @@ body {
     #d1d5db 100%
   );
   box-shadow:
-    0 0 24px rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(255, 255, 255, 0.22),
     inset 0 2px 3px rgba(255, 255, 255, 0.9),
     inset 0 -3px 6px rgba(0, 0, 0, 0.45);
 }
@@ -96,33 +96,41 @@ body {
   color: #000000;
   border: 1.5px solid #ffffff;
   box-shadow:
-    0 0 22px rgba(255, 255, 255, 0.28),
+    0 0 18px rgba(255, 255, 255, 0.22),
     inset 0 2px 3px #ffffff,
     inset 0 -3px 5px rgba(0, 0, 0, 0.25);
   transition:
-    transform 420ms cubic-bezier(0.19, 1, 0.22, 1),
-    box-shadow 420ms cubic-bezier(0.19, 1, 0.22, 1);
+    transform 320ms cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 320ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.chrome-button:hover {
-  transform: scale(1.05) rotate(1.5deg);
-  box-shadow:
-    0 0 30px rgba(204, 255, 0, 0.8),
-    0 0 14px rgba(255, 0, 255, 0.55);
+@media (hover: hover) {
+  .chrome-button:hover {
+    transform: scale(1.04) rotate(1deg);
+    box-shadow:
+      0 0 26px rgba(204, 255, 0, 0.75),
+      0 0 12px rgba(255, 0, 255, 0.5);
+  }
 }
 
-/* Iridescent 2px Gradient Border Container with Deep Void Interior */
+/* Iridescent 2px Gradient Border Container — zero backdrop-filter cost on mobile scroll */
 .acid-panel {
   position: relative;
   border: 2px solid transparent;
   background:
-    linear-gradient(rgba(6, 6, 9, 0.92), rgba(4, 4, 7, 0.95)) padding-box,
+    linear-gradient(rgba(6, 6, 9, 0.95), rgba(4, 4, 7, 0.97)) padding-box,
     linear-gradient(135deg, #ccff00 0%, #ffffff 48%, #ff00ff 100%) border-box;
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
   box-shadow:
-    0 0 36px -12px rgba(204, 255, 0, 0.28),
-    0 0 42px -18px rgba(255, 0, 255, 0.32);
+    0 0 24px -12px rgba(204, 255, 0, 0.26),
+    0 0 28px -16px rgba(255, 0, 255, 0.28);
+}
+
+/* Lightweight frosted blur only on sticky navbar on desktop */
+@media (min-width: 1024px) {
+  .acid-nav-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 /* Organic Blob / Amoeba Chrome Container */
@@ -134,88 +142,100 @@ body {
   border-radius: 2.25rem 0.75rem 2.5rem 0.75rem;
 }
 
-/* Chrome Filter Effect */
+/* Fast Dark Metallic Overlay (no heavy mobile backdrop-filter) */
 .chrome-filter-panel {
-  backdrop-filter: blur(28px) contrast(200%) brightness(135%);
-  -webkit-backdrop-filter: blur(28px) contrast(200%) brightness(135%);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 14, 0.9) 0%,
+    rgba(3, 3, 5, 0.95) 100%
+  );
 }
 
-/* Subtle High-Contrast Film / Digital Grain Overlay */
+/* Ultra-lightweight CSS micro-dot texture (0ms vs SVG feTurbulence) */
 .acid-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.075;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 0
+  );
+  background-size: 16px 16px;
 }
 
-/* Continuous Acid Marquee */
+/* GPU-composited Continuous Acid Marquee */
 @keyframes marqueeScroll {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 24s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: marqueeScroll 26s linear infinite;
 }
 
 .animate-marquee-reverse {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite reverse;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: marqueeScroll 30s linear infinite reverse;
 }
 
-/* 20-Second Liquid Drift for Background Chrome Blobs */
+/* GPU-only Liquid Drift (transform only — never animates border-radius or blur) */
 @keyframes liquidDrift {
   0%,
   100% {
-    transform: translate(0px, 0px) rotate(0deg) scale(1);
-    border-radius: 20% 80% 30% 70% / 50% 20% 80% 50%;
+    transform: translate3d(0px, 0px, 0) scale(1);
   }
-  33% {
-    transform: translate(26px, -22px) rotate(12deg) scale(1.07);
-    border-radius: 42% 58% 68% 32% / 38% 62% 38% 62%;
-  }
-  66% {
-    transform: translate(-18px, 18px) rotate(-9deg) scale(0.95);
-    border-radius: 65% 35% 28% 72% / 60% 30% 70% 40%;
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
   }
 }
 
 .animate-liquid-drift {
-  animation: liquidDrift 20s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+  will-change: transform;
+  animation: liquidDrift 20s ease-in-out infinite;
 }
 
-/* Glitch Icon Hover Flicker */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-liquid-drift {
+    animation: none;
+  }
+}
+
+/* Below-the-fold scroll & paint optimization for mobile devices */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* Glitch Icon Hover Flicker (desktop hover only) */
 @keyframes glitchFlicker {
   0% {
-    transform: translate(0, 0);
-    filter: drop-shadow(-2px 0 #ff00ff) drop-shadow(2px 0 #00f0ff);
+    transform: translate3d(0, 0, 0);
   }
-  25% {
-    transform: translate(-2px, 1px) skewX(-8deg);
-    filter: drop-shadow(2px 0 #ccff00) drop-shadow(-2px 0 #ff00ff);
+  33% {
+    transform: translate3d(-2px, 1px, 0) skewX(-6deg);
   }
-  50% {
-    transform: translate(2px, -1px) skewX(6deg);
-    filter: drop-shadow(-2px 0 #00f0ff) drop-shadow(2px 0 #ccff00);
+  66% {
+    transform: translate3d(2px, -1px, 0) skewX(5deg);
   }
   100% {
-    transform: translate(0, 0);
-    filter: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
-.glitch-hover:hover {
-  animation: glitchFlicker 320ms steps(2, end);
-}
-
-/* Warped SVG #wavy application */
-.wavy-warp {
-  filter: url(#wavy);
+@media (hover: hover) {
+  .glitch-hover:hover {
+    animation: glitchFlicker 280ms steps(2, end);
+  }
 }
 
 /* Vertical rotated accent */

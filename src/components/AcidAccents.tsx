@@ -3,36 +3,6 @@
 import React from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
-export function WavySvgDefs() {
-  return (
-    <svg
-      width="0"
-      height="0"
-      aria-hidden="true"
-      className="pointer-events-none fixed h-0 w-0 opacity-0"
-    >
-      <defs>
-        <filter id="wavy" x="-15%" y="-15%" width="130%" height="130%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.018 0.032"
-            numOctaves="2"
-            seed="7"
-            result="noise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale="14"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </defs>
-    </svg>
-  );
-}
-
 export function SpikyStar({
   className = "h-5 w-5 text-[#CCFF00]",
 }: {

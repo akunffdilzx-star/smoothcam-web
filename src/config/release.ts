@@ -8,17 +8,19 @@
 
 /**
  * Link download utama file APK SmoothCam v5.0.
+ * Saat ini menggunakan dummy link untuk uji coba.
  *
  * Cara mengganti saat rilis nanti:
  * 1. Ganti nilai `DOWNLOAD_URL` di bawah ini dengan link langsung file APK Anda,
  *    contohnya:
- *    - GitHub Releases: "https://github.com/username/smoothcam/releases/download/v5.0/SmoothCam-v5.0.apk"
+ *    - GitHub Releases: "https://github.com/slayedkaito/smoothcam-web/releases/download/v5.0/SmoothCam-v5.0.apk"
  *    - Google Drive / Mirror: "https://drive.google.com/uc?export=download&id=..."
  *    - File lokal di folder `public/`: "/downloads/SmoothCam-v5.0.apk"
  * 2. Simpan file ini, lalu commit & push ke GitHub (Vercel akan otomatis
- *    rebuild & deploy) atau jalankan `npx vercel --prod`.
+ *    rebuild & deploy dalam ~1 menit).
  */
-export const DOWNLOAD_URL = "#download-link-coming-soon";
+export const DOWNLOAD_URL =
+  "https://github.com/slayedkaito/smoothcam-web/releases/download/v5.0-demo/SmoothCam-v5.0-dummy.apk";
 
 /**
  * Link Komunitas & Channel Update Telegram Resmi SmoothCam.

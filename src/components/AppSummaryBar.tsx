@@ -12,7 +12,7 @@ export default function AppSummaryBar() {
   return (
     <section
       id="ringkasan"
-      className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14"
+      className="cv-auto relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14"
     >
       <div className="acid-panel amoeba-card p-5 sm:p-8">
         <div className="mb-7 flex flex-col justify-between gap-4 border-b-2 border-[#CCFF00]/30 pb-6 md:flex-row md:items-end">
@@ -54,7 +54,7 @@ export default function AppSummaryBar() {
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
-                <div className="chrome-text font-display text-base font-black uppercase tracking-[-0.02em] sm:text-lg">
+                <div className="chrome-text font-display text-base font-black uppercase tracking-[-0.02em] break-words xl:text-lg">
                   {card.value}
                 </div>
                 <div className="mt-1 font-mono text-xs text-slate-300">

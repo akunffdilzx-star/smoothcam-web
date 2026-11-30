@@ -211,7 +211,7 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            <p className="max-w-xl border-l-4 border-[#00F0FF] bg-black/75 py-1.5 pl-3.5 text-sm leading-relaxed text-slate-200 backdrop-blur-md sm:pl-4 sm:text-base">
+            <p className="max-w-xl border-l-4 border-[#00F0FF] bg-black/85 py-1.5 pl-3.5 text-sm leading-relaxed text-slate-200 sm:pl-4 sm:text-base">
               {t.hero.tagline}
             </p>
           </div>
@@ -292,6 +292,12 @@ export default function HeroSection() {
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <a
                     href={DOWNLOAD_URL}
+                    target={DOWNLOAD_URL.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      DOWNLOAD_URL.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     onClick={handleDownloadClick}
                     className="chrome-button inline-flex max-w-full items-center justify-center gap-2 rounded-full px-4 py-3 font-display text-xs font-black uppercase tracking-tight text-black sm:whitespace-nowrap sm:px-6 sm:py-3.5 sm:text-base"
                   >
@@ -436,7 +442,7 @@ export default function HeroSection() {
         <div className="relative mx-auto mt-2 w-full max-w-[330px] min-w-0 sm:max-w-[375px] lg:mt-6">
           <div
             aria-hidden="true"
-            className="animate-liquid-drift amoeba-blob wavy-warp pointer-events-none absolute -inset-6 bg-gradient-to-tr from-[#CCFF00]/45 via-[#FF00FF]/35 to-[#00F0FF]/45 opacity-75 blur-2xl"
+            className="pointer-events-none absolute -inset-8 bg-[radial-gradient(circle_at_35%_35%,rgba(204,255,0,0.32),transparent_55%),radial-gradient(circle_at_70%_65%,rgba(255,0,255,0.28),transparent_55%),radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.22),transparent_65%)]"
           />
 
           <div className="acid-panel relative rounded-[2.6rem_1.2rem_2.6rem_1.2rem] p-3">
@@ -446,12 +452,12 @@ export default function HeroSection() {
 
             <div className="relative overflow-hidden rounded-[2rem_0.9rem_2rem_0.9rem] border border-white/25 bg-[#030303]">
               <div
-                className="relative h-[465px] w-full overflow-hidden transition-transform duration-500 ease-out sm:h-[505px]"
+                className="relative h-[465px] w-full overflow-hidden transition-transform duration-300 ease-out sm:h-[505px]"
                 style={{ transform: `scale(${currentZoom.scale})` }}
               >
-                <div className="wavy-warp absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(204,255,0,0.45),transparent_42%),radial-gradient(circle_at_24%_65%,rgba(255,0,255,0.42),transparent_46%),radial-gradient(circle_at_55%_80%,rgba(0,240,255,0.35),transparent_48%),linear-gradient(180deg,#0a0a0a_0%,#000000_100%)]" />
-                <div className="animate-liquid-drift amoeba-blob absolute left-7 top-20 h-24 w-24 bg-[#CCFF00]/30 blur-xl" />
-                <div className="amoeba-blob absolute right-8 top-32 h-28 w-28 bg-[#FF00FF]/30 blur-2xl" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(204,255,0,0.45),transparent_42%),radial-gradient(circle_at_24%_65%,rgba(255,0,255,0.42),transparent_46%),radial-gradient(circle_at_55%_80%,rgba(0,240,255,0.35),transparent_48%),linear-gradient(180deg,#0a0a0a_0%,#000000_100%)]" />
+                <div className="amoeba-blob absolute left-7 top-20 h-28 w-28 bg-[radial-gradient(circle,rgba(204,255,0,0.38)_0%,transparent_70%)]" />
+                <div className="amoeba-blob absolute right-8 top-32 h-32 w-32 bg-[radial-gradient(circle,rgba(255,0,255,0.38)_0%,transparent_70%)]" />
 
                 <svg
                   viewBox="0 0 400 220"

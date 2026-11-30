@@ -26,7 +26,7 @@ export default function FooterSection() {
   return (
     <footer
       id="tentang"
-      className="mx-auto w-full max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
+      className="cv-auto mx-auto w-full max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
     >
       <div className="acid-panel amoeba-card p-6 sm:p-9">
         <div className="mb-7 flex flex-col justify-between gap-4 border-b-2 border-[#FF00FF]/40 pb-6 sm:flex-row sm:items-end">

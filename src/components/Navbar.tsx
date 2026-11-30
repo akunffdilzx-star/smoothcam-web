@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className="sticky top-2 z-50 mx-auto w-full max-w-7xl px-3 sm:top-4 sm:px-6">
       <nav
         aria-label="Main navigation"
-        className="acid-panel rounded-[1.5rem_0.5rem_1.5rem_0.5rem] px-3 py-2.5 sm:px-6"
+        className="acid-panel acid-nav-blur rounded-[1.5rem_0.5rem_1.5rem_0.5rem] px-3 py-2.5 sm:px-6"
       >
         <div className="flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}

@@ -38,7 +38,7 @@ export default function SmartFeaturesSection() {
   return (
     <section
       id="keunggulan"
-      className="relative mx-auto w-full max-w-7xl space-y-14 overflow-hidden px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14"
+      className="cv-auto relative mx-auto w-full max-w-7xl space-y-14 overflow-hidden px-4 py-10 sm:space-y-20 sm:px-6 sm:py-14"
     >
       {/* 1. First-Launch Hardware Audit */}
       <div className="acid-panel amoeba-card p-6 sm:p-9">
@@ -48,7 +48,7 @@ export default function SmartFeaturesSection() {
               <ScanSearch className="h-3.5 w-3.5" />
               {t.features.auditBadge}
             </span>
-            <h2 className="font-display text-2xl font-black uppercase italic tracking-[-0.04em] text-white chromatic-text sm:text-4xl">
+            <h2 className="font-display text-xl font-black uppercase italic tracking-[-0.04em] text-white chromatic-text sm:text-3xl lg:text-4xl">
               {t.features.auditTitle}
             </h2>
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -131,7 +131,7 @@ export default function SmartFeaturesSection() {
               <Compass className="h-3.5 w-3.5" />
               {t.features.stabBadge}
             </span>
-            <h2 className="font-display text-2xl font-black uppercase italic tracking-[-0.04em] text-white chromatic-text sm:text-4xl">
+            <h2 className="font-display text-xl font-black uppercase italic tracking-[-0.04em] text-white chromatic-text sm:text-3xl lg:text-4xl">
               {t.features.stabTitle}
             </h2>
             <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
