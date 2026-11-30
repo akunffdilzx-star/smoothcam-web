@@ -1,139 +1,156 @@
 "use client";
 
 import { useState } from "react";
-import { Aperture, Globe, Menu, X } from "lucide-react";
-import { SpikyStar } from "@/components/AcidAccents";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useTheme } from "@/components/ThemeProvider";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { locale, setLocale, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
 
   const navLinks = [
+    { href: "#rilis", label: locale === "id" ? "RILIS" : "RELEASE" },
     { href: "#ringkasan", label: t.nav.summary },
     { href: "#mode-kamera", label: t.nav.modes },
     { href: "#keunggulan", label: t.nav.auditUx },
-    { href: "#stabilisasi", label: t.nav.horizon },
     { href: "#tentang", label: t.nav.credits },
   ];
 
   return (
-    <header className="sticky top-2 z-50 mx-auto w-full max-w-7xl px-3 sm:top-4 sm:px-6">
+    <header className="swiss-nav sticky top-0 z-50 w-full transition-colors duration-300">
       <nav
         aria-label="Main navigation"
-        className="acid-panel acid-nav-blur rounded-[1.5rem_0.5rem_1.5rem_0.5rem] px-3 py-2.5 sm:px-6"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-8"
       >
-        <div className="flex items-center justify-between gap-2 sm:gap-3">
-          {/* Brand */}
-          <a
-            href="#top"
-            className="group flex min-w-0 shrink items-center gap-1.5 text-white focus:outline-none sm:gap-2.5"
+        {/* Brand */}
+        <a
+          href="#top"
+          className="group flex shrink-0 items-baseline gap-2 text-[var(--fg)] focus:outline-none"
+        >
+          <span className="font-display text-base font-bold uppercase tracking-[-0.04em] sm:text-xl">
+            SMOOTHCAM
+          </span>
+          <span className="font-mono text-[11px] font-medium text-[var(--fg-muted)]">
+            v5.0
+          </span>
+        </a>
+
+        {/* Desktop Links (14px uppercase Satoshi, 120ms hover transition) */}
+        <ul className="hidden items-center gap-7 lg:flex">
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--fg)] transition-colors duration-120 hover:text-[var(--fg-muted)]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Controls: Theme Toggle (Light default / Dark) + ID|EN + Pill CTA */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {/* Light / Dark Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "light"
+                ? locale === "id"
+                  ? "Aktifkan mode gelap"
+                  : "Switch to dark mode"
+                : locale === "id"
+                  ? "Aktifkan mode terang"
+                  : "Switch to light mode"
+            }
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 text-[11px] font-medium uppercase tracking-wider text-[var(--fg)] transition-colors duration-200 hover:bg-[var(--fg)] hover:text-[var(--bg)]"
           >
-            <span className="glitch-hover flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#CCFF00] bg-black text-[#CCFF00] shadow-[0_0_16px_rgba(204,255,0,0.45)] sm:h-9 sm:w-9 sm:rounded-xl">
-              <Aperture className="h-4 w-4 sm:h-5 sm:w-5" />
+            {theme === "light" ? (
+              <Moon className="h-3.5 w-3.5" />
+            ) : (
+              <Sun className="h-3.5 w-3.5" />
+            )}
+            <span className="hidden sm:inline">
+              {theme === "light" ? "DARK" : "LIGHT"}
             </span>
-            <span className="flex min-w-0 items-center gap-1 sm:gap-2">
-              <span className="truncate font-display text-[11px] font-extrabold uppercase italic tracking-[-0.04em] text-white chromatic-text min-[400px]:text-xs sm:text-lg">
-                SMOOTHCAM
-              </span>
-              <span className="shrink-0 rounded-sm border border-[#FF00FF] bg-[#FF00FF]/15 px-1 py-0.5 font-mono text-[9px] font-bold text-[#FF00FF] sm:px-1.5 sm:text-[10px]">
-                v5.0
-              </span>
-            </span>
+          </button>
+
+          {/* ID | EN Switcher */}
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex h-9 items-center rounded-full border border-[var(--border-hairline)] p-0.5 text-[11px] font-medium uppercase tracking-wider"
+          >
+            <button
+              type="button"
+              onClick={() => setLocale("id")}
+              className={`rounded-full px-2.5 py-1 transition-colors duration-150 ${
+                locale === "id"
+                  ? "bg-[var(--fg)] text-[var(--bg)]"
+                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+              }`}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              className={`rounded-full px-2.5 py-1 transition-colors duration-150 ${
+                locale === "en"
+                  ? "bg-[var(--fg)] text-[var(--bg)]"
+                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Pill CTA */}
+          <a
+            href="#rilis"
+            className="hidden h-9 items-center rounded-full border border-[var(--border-strong)] px-5 text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--fg)] transition-colors duration-200 hover:bg-[var(--fg)] hover:text-[var(--bg)] sm:inline-flex"
+          >
+            {t.nav.releaseStatus}
           </a>
 
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((item, idx) => (
-              <li key={item.href} className="flex items-center">
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--fg)] transition-colors hover:bg-[var(--fg)] hover:text-[var(--bg)] lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg)] px-4 py-4 lg:hidden">
+          <ul className="flex flex-col gap-1">
+            {navLinks.map((item) => (
+              <li key={item.href}>
                 <a
                   href={item.href}
-                  className="px-2.5 py-1.5 font-mono text-xs font-bold tracking-wider text-slate-200 transition-all hover:bg-[#CCFF00] hover:text-black"
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-2.5 text-sm font-medium uppercase tracking-[0.08em] text-[var(--fg)] transition-colors hover:text-[var(--fg-muted)]"
                 >
                   {item.label}
                 </a>
-                {idx < navLinks.length - 1 && (
-                  <SpikyStar className="h-2.5 w-2.5 text-[#FF00FF]/70" />
-                )}
               </li>
             ))}
           </ul>
-
-          {/* Language Switcher + Chrome CTA + Mobile Menu */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* ID / EN Switcher */}
-            <div
-              role="group"
-              aria-label="Language switcher"
-              className="inline-flex items-center border border-[#00F0FF]/70 bg-black p-0.5 font-mono text-[10px] font-extrabold"
-            >
-              <Globe className="mx-1 hidden h-3 w-3 text-[#00F0FF] sm:block" />
-              <button
-                type="button"
-                onClick={() => setLocale("id")}
-                className={`px-2 py-1 transition-colors ${
-                  locale === "id"
-                    ? "bg-[#CCFF00] text-black"
-                    : "text-slate-300 hover:text-white"
-                }`}
-              >
-                ID
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale("en")}
-                className={`px-2 py-1 transition-colors ${
-                  locale === "en"
-                    ? "bg-[#CCFF00] text-black"
-                    : "text-slate-300 hover:text-white"
-                }`}
-              >
-                EN
-              </button>
-            </div>
-
-            <a
-              href="#rilis"
-              className="chrome-button hidden rounded-full px-4 py-1.5 font-display text-xs font-black uppercase tracking-wide text-black sm:inline-flex"
-            >
-              <span>{t.nav.releaseStatus}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="inline-flex h-8 w-8 items-center justify-center border border-[#CCFF00]/60 bg-black text-[#CCFF00] transition-colors hover:bg-[#CCFF00] hover:text-black sm:h-9 sm:w-9 lg:hidden"
-            >
-              {mobileOpen ? (
-                <X className="h-4 w-4 sm:h-5 sm:w-5" />
-              ) : (
-                <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
-              )}
-            </button>
-          </div>
         </div>
-
-        {/* Mobile dropdown */}
-        {mobileOpen && (
-          <div className="mt-3 border-t border-[#CCFF00]/30 pt-3 lg:hidden">
-            <ul className="grid grid-cols-2 gap-1.5">
-              {navLinks.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block border border-white/15 bg-black/70 px-3 py-2 font-mono text-xs font-bold text-white transition-colors hover:border-[#CCFF00] hover:bg-[#CCFF00] hover:text-black"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </nav>
+      )}
     </header>
   );
 }

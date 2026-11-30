@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Aperture,
-  ArrowUp,
-  ExternalLink,
-  Heart,
-  Megaphone,
-  Send,
-  Sparkles,
-  Users,
-} from "lucide-react";
-import { SpikyStar } from "@/components/AcidAccents";
+import { ArrowUp, ExternalLink, Megaphone, Send } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   APP_INFO,
@@ -26,114 +16,121 @@ export default function FooterSection() {
   return (
     <footer
       id="tentang"
-      className="cv-auto mx-auto w-full max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16"
+      className="cv-auto mt-16 border-t border-[var(--footer-border)] bg-[var(--footer-bg)] text-[var(--footer-fg)] transition-colors duration-300"
     >
-      <div className="acid-panel amoeba-card p-6 sm:p-9">
-        <div className="mb-7 flex flex-col justify-between gap-4 border-b-2 border-[#FF00FF]/40 pb-6 sm:flex-row sm:items-end">
-          <div>
-            <span className="inline-flex items-center gap-2 border-2 border-[#CCFF00] bg-black px-3 py-1 font-mono text-xs font-extrabold uppercase text-[#CCFF00]">
-              <Users className="h-3.5 w-3.5" />
-              {t.footer.badge}
-            </span>
-            <h2 className="mt-3 font-display text-2xl font-black uppercase italic tracking-tight text-white chromatic-text sm:text-4xl">
-              {t.footer.title}
-            </h2>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
+        {/* 4-Column Superdesign Editorial Footer */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Col 1: Brand Summary */}
+          <div className="space-y-4">
+            <div className="font-display text-2xl font-bold uppercase tracking-[-0.04em]">
+              SMOOTHCAM
+            </div>
+            <p className="text-sm font-light leading-relaxed text-[var(--footer-muted)]">
+              {t.footer.subtitle}
+            </p>
+            <div className="font-mono text-xs text-[var(--footer-muted)]">
+              {APP_INFO.platform[locale]} • {t.footer.estWord}{" "}
+              {APP_INFO.apkSize}
+            </div>
           </div>
-          <p className="max-w-md border-l-2 border-[#00F0FF] pl-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
-            {t.footer.subtitle}
-          </p>
-        </div>
 
-        {/* Telegram Community & Updates Strip */}
-        <div className="mb-7 border-2 border-[#00F0FF] bg-[#040404] p-4 shadow-[5px_5px_0_#FF00FF] sm:p-5">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#00F0FF]">
+          {/* Col 2: Navigation */}
+          <div className="space-y-3">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--footer-muted)]">
+              {locale === "id" ? "Navigasi" : "Navigation"}
+            </div>
+            <ul className="space-y-2 text-sm text-[var(--footer-muted)]">
+              {[
+                { href: "#top", label: "SMOOTHCAM v5.0" },
+                { href: "#rilis", label: t.nav.releaseStatus },
+                { href: "#ringkasan", label: t.nav.summary },
+                { href: "#mode-kamera", label: t.nav.modes },
+                { href: "#keunggulan", label: t.nav.auditUx },
+              ].map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="transition-colors hover:text-[var(--footer-fg)]"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3: Official Credits */}
+          <div className="space-y-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--footer-muted)]">
+              {t.footer.badge}
+            </div>
+            <div className="space-y-3">
+              {OFFICIAL_CREDITS.map((group, idx) => (
+                <div key={group.role}>
+                  <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--footer-muted)]">
+                    {t.footer.creditRoles[idx] ?? group.role}
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-xs text-[var(--footer-fg)]">
+                    {group.names.map((person, pIdx) => (
+                      <span key={person}>
+                        {person}
+                        {pIdx < group.names.length - 1 ? " •" : ""}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Col 4: Telegram & Release Info */}
+          <div className="space-y-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--footer-muted)]">
               {t.footer.communityLabel}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-2.5">
               <a
                 href={TELEGRAM_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-[#CCFF00] bg-[#CCFF00] px-4 py-2 font-mono text-xs font-black uppercase text-black transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-between border border-white/15 px-3.5 py-2.5 text-xs font-medium text-[var(--footer-fg)] transition-colors hover:border-white/50 hover:bg-white/5"
               >
-                <Send className="h-3.5 w-3.5" />
-                <span>{t.footer.joinGroup}</span>
-                <ExternalLink className="h-3 w-3" />
+                <span className="inline-flex items-center gap-2">
+                  <Send className="h-3.5 w-3.5" />
+                  <span>{t.footer.joinGroup}</span>
+                </span>
+                <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
               <a
                 href={TELEGRAM_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-[#FF00FF] bg-black px-4 py-2 font-mono text-xs font-black uppercase text-[#FF00FF] transition-colors hover:bg-[#FF00FF] hover:text-black"
+                className="inline-flex items-center justify-between border border-white/15 px-3.5 py-2.5 text-xs font-medium text-[var(--footer-fg)] transition-colors hover:border-white/50 hover:bg-white/5"
               >
-                <Megaphone className="h-3.5 w-3.5" />
-                <span>{t.footer.joinChannel}</span>
-                <ExternalLink className="h-3 w-3" />
+                <span className="inline-flex items-center gap-2">
+                  <Megaphone className="h-3.5 w-3.5" />
+                  <span>{t.footer.joinChannel}</span>
+                </span>
+                <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             </div>
+            <div className="font-mono text-[11px] text-[var(--footer-muted)]">
+              {t.footer.releaseWord}: {RELEASE_DISPLAY_DATE[locale]}
+            </div>
           </div>
         </div>
 
-        {/* Official Credits */}
-        <div className="grid gap-4 md:grid-cols-3">
-          {OFFICIAL_CREDITS.map((group, idx) => (
-            <div
-              key={group.role}
-              className={`border-2 bg-[#050505] p-5 ${
-                idx === 0
-                  ? "border-[#CCFF00] shadow-[5px_5px_0_#CCFF00]"
-                  : idx === 1
-                    ? "border-[#FF00FF] shadow-[5px_5px_0_#FF00FF]"
-                    : "border-[#00F0FF] shadow-[5px_5px_0_#00F0FF]"
-              }`}
-            >
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-wider text-[#CCFF00]">
-                {group.highlight ? (
-                  <Sparkles className="h-3.5 w-3.5 text-[#CCFF00]" />
-                ) : (
-                  <Heart className="h-3.5 w-3.5 text-[#FF00FF]" />
-                )}
-                <span>{t.footer.creditRoles[idx] ?? group.role}</span>
-                <SpikyStar className="ml-auto h-3.5 w-3.5 text-white/60" />
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.names.map((person) => (
-                  <span
-                    key={person}
-                    className="border border-white/25 bg-black px-3 py-1.5 font-mono text-sm font-bold text-white"
-                  >
-                    {person}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center border border-[#CCFF00] bg-black text-[#CCFF00]">
-              <Aperture className="h-4 w-4" />
-            </span>
-            <div>
-              <div className="font-display text-sm font-extrabold uppercase text-white">
-                {APP_INFO.fullName}
-              </div>
-              <div className="font-mono text-[11px] text-slate-300">
-                {APP_INFO.platform[locale]} • {t.footer.estWord}{" "}
-                {APP_INFO.apkSize} • {t.footer.releaseWord}{" "}
-                {RELEASE_DISPLAY_DATE[locale]}
-              </div>
-            </div>
-          </div>
-
+        {/* Bottom Hairline Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--footer-border)] pt-6 text-xs text-[var(--footer-muted)] sm:flex-row sm:items-center">
+          <span>
+            © 2026 {APP_INFO.fullName} — EllioWz &amp; AmiaXf
+          </span>
           <a
             href="#top"
-            className="chrome-button inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-black uppercase text-black"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-[var(--footer-fg)] transition-colors hover:bg-white hover:text-black"
           >
-            <ArrowUp className="h-3.5 w-3.5 text-black" />
+            <ArrowUp className="h-3.5 w-3.5" />
             <span>{t.footer.backToTop}</span>
           </a>
         </div>

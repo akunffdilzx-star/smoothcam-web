@@ -2,19 +2,18 @@
 
 import { useState } from "react";
 import {
-  Aperture,
   Camera,
+  Check,
   Clock,
   Film,
   Gauge,
   Palette,
   Sliders,
-  Sparkles,
   User,
   Video,
 } from "lucide-react";
-import { SpikyStar, ThornAccent } from "@/components/AcidAccents";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Reveal } from "@/components/Reveal";
 import type { CameraModeId } from "@/data/smoothcam";
 
 const MODE_ORDER: CameraModeId[] = [
@@ -73,36 +72,30 @@ export default function CameraModesSection() {
   return (
     <section
       id="mode-kamera"
-      className="cv-auto relative mx-auto w-full max-w-7xl overflow-hidden px-4 py-14 sm:px-6 sm:py-20"
+      className="cv-auto mx-auto w-full max-w-7xl px-4 py-14 sm:px-8 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="stroke-pink pointer-events-none absolute -right-8 top-4 select-none font-display text-[4rem] font-black uppercase italic leading-none tracking-[-0.06em] opacity-20 sm:text-[7.5rem]"
-      >
-        08_MODES
-      </div>
-
-      <div className="relative z-10 mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between">
+      <Reveal className="mb-10 flex flex-col justify-between gap-4 border-t border-[var(--border-hairline)] pt-12 md:flex-row md:items-end">
         <div>
-          <span className="inline-flex items-center gap-2 border-2 border-[#CCFF00] bg-black px-3 py-1 font-mono text-xs font-extrabold uppercase text-[#CCFF00] shadow-[4px_4px_0_#00F0FF]">
-            <Aperture className="h-3.5 w-3.5" />
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--fg-muted)]">
             {t.modes.badge}
-          </span>
-          <h2 className="mt-4 font-display text-3xl font-black uppercase italic tracking-[-0.04em] text-white chromatic-text sm:text-5xl">
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.04em] text-[var(--fg)] sm:text-5xl">
             {t.modes.titleLead}{" "}
-            <span className="text-[#CCFF00]">{t.modes.titleAccent}</span>
+            <span className="font-serif-editorial font-normal italic">
+              {t.modes.titleAccent}
+            </span>
           </h2>
         </div>
-        <p className="max-w-md border-l-2 border-[#FF00FF] pl-3.5 text-sm leading-relaxed text-slate-300">
+        <p className="max-w-md text-sm font-light leading-relaxed text-[var(--fg-secondary)]">
           {t.modes.subtitle}
         </p>
-      </div>
+      </Reveal>
 
-      {/* Interactive Tab Selector */}
+      {/* Clean Swiss Editorial Tabs */}
       <div
         role="tablist"
         aria-label={t.modes.tabListAria}
-        className="no-scrollbar relative z-10 mb-6 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap"
+        className="no-scrollbar mb-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap"
       >
         {MODE_ORDER.map((id) => {
           const mode = t.modes.items[id];
@@ -115,135 +108,135 @@ export default function CameraModesSection() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(id)}
-              className={`inline-flex shrink-0 items-center gap-2 border-2 px-4 py-2.5 font-mono text-xs font-extrabold uppercase tracking-wide transition-all duration-300 sm:text-sm ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] transition-colors duration-200 sm:text-[13px] ${
                 isActive
-                  ? "border-[#CCFF00] bg-[#CCFF00] text-black shadow-[4px_4px_0_#FF00FF]"
-                  : "border-white/25 bg-[#080808] text-slate-200 hover:border-[#00F0FF] hover:text-[#00F0FF]"
+                  ? "border-[var(--border-strong)] bg-[var(--fg)] text-[var(--bg)]"
+                  : "border-[var(--border-hairline)] bg-transparent text-[var(--fg-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5" />
               <span>{mode.shortLabel}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active Mode Details & Warped Simulator Card */}
-      <div
-        role="tabpanel"
-        aria-label={activeMode.name}
-        className="acid-panel amoeba-card relative z-10 p-5 sm:p-8"
-      >
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-          <div className="min-w-0 space-y-6">
-            <div className="flex flex-wrap items-center gap-3.5">
-              <span className="glitch-hover flex h-14 w-14 items-center justify-center border-2 border-[#CCFF00] bg-black text-[#CCFF00] shadow-[4px_4px_0_#FF00FF]">
-                <ActiveIcon className="h-7 w-7" />
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="font-display text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
-                    {activeMode.name}
-                  </h3>
-                  <span className="border border-[#FF00FF] bg-[#FF00FF]/20 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FF00FF]">
-                    {activeMode.badge}
-                  </span>
+      {/* Mode Panel */}
+      <Reveal>
+        <div
+          role="tabpanel"
+          aria-label={activeMode.name}
+          className="border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 transition-colors duration-300 sm:p-10"
+        >
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
+            {/* Left Copy */}
+            <div className="min-w-0 space-y-6">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="flex h-14 w-14 items-center justify-center border border-[var(--border-strong)] text-[var(--fg)]">
+                  <ActiveIcon className="h-6 w-6" />
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
+                      {activeMode.name}
+                    </h3>
+                    <span className="rounded-full border border-[var(--border-hairline)] px-3 py-0.5 font-mono text-[11px] font-medium text-[var(--fg-secondary)]">
+                      {activeMode.badge}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-[var(--fg-muted)]">
+                    {activeMode.tagline}
+                  </p>
                 </div>
-                <p className="mt-1 font-mono text-xs font-bold text-[#00F0FF] sm:text-sm">
-                  {activeMode.tagline}
-                </p>
+              </div>
+
+              <p className="text-base font-light leading-relaxed text-[var(--fg-secondary)]">
+                {activeMode.description}
+              </p>
+
+              <ul className="space-y-2.5">
+                {activeMode.highlights.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-sm text-[var(--fg)]"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--fg)]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="grid grid-cols-3 gap-3 pt-2">
+                {activeMode.telemetry.map((item) => (
+                  <div
+                    key={item.label}
+                    className="border border-[var(--border-hairline)] bg-[var(--bg)] px-3 py-3"
+                  >
+                    <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+                      {item.label}
+                    </div>
+                    <div className="mt-1 font-mono text-xs font-semibold text-[var(--fg)] sm:text-sm">
+                      {item.value}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <p className="text-base leading-relaxed text-slate-200">
-              {activeMode.description}
-            </p>
-
-            <ul className="space-y-2.5">
-              {activeMode.highlights.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-sm text-slate-200"
-                >
-                  <ThornAccent className="mt-1 h-4 w-4 shrink-0 text-[#CCFF00]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="grid grid-cols-3 gap-2.5 pt-1">
-              {activeMode.telemetry.map((item) => (
-                <div
-                  key={item.label}
-                  className="border border-white/25 bg-black/80 px-3 py-2.5"
-                >
-                  <div className="font-mono text-[10px] font-bold uppercase text-slate-400">
-                    {item.label}
-                  </div>
-                  <div className="mt-0.5 font-mono text-xs font-extrabold text-[#CCFF00] sm:text-sm">
-                    {item.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative border-2 border-white/25 bg-[#040404] p-5 shadow-[6px_6px_0_#00F0FF]">
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-white">
-                <Sparkles className="h-3.5 w-3.5 text-[#CCFF00]" />
-                {t.modes.simPrefix} {activeMode.shortLabel}
-              </span>
-              <span className="bg-[#CCFF00] px-2.5 py-0.5 font-mono text-[11px] font-black text-black">
-                {activeId === "timelapse"
-                  ? `${timelapseSpeed} SPEED`
-                  : activeId === "cinematic"
-                    ? `f/${aperture.toFixed(1)}`
-                    : activeId === "photo"
-                      ? `${t.modes.ratioPrefix} ${photoRatio}`
-                      : activeId === "filter"
-                        ? activeFilterName.toUpperCase()
-                        : activeMode.badge}
-              </span>
-            </div>
-
-            <div className="relative flex h-56 items-center justify-center overflow-hidden border border-white/20 bg-black">
-              <div
-                className="absolute inset-0 transition-all duration-300"
-                style={{
-                  filter: `${blurPixels > 0 ? `blur(${blurPixels}px)` : ""} ${
-                    activeId === "filter" ? FILTER_CSS[filterIndex] : ""
-                  }`.trim() || undefined,
-                }}
-              >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_25%,rgba(204,255,0,0.52),transparent_40%),radial-gradient(circle_at_24%_70%,rgba(255,0,255,0.45),transparent_44%),radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.3),transparent_55%),linear-gradient(160deg,#0f0f0f_0%,#000000_100%)]" />
-                <div className="amoeba-blob absolute left-8 top-8 h-24 w-24 bg-[radial-gradient(circle,rgba(204,255,0,0.55)_0%,transparent_70%)]" />
-                <div className="amoeba-blob absolute bottom-8 right-10 h-28 w-28 bg-[radial-gradient(circle,rgba(255,0,255,0.5)_0%,transparent_70%)]" />
+            {/* Right Interactive Simulator (Dark Optical Frame for Contrast) */}
+            <div className="border border-[var(--border-hairline)] bg-[#111111] p-5 text-white sm:p-6">
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">
+                  {t.modes.simPrefix} {activeMode.shortLabel}
+                </span>
+                <span className="rounded-full border border-white/25 px-2.5 py-0.5 font-mono text-[11px] text-white">
+                  {activeId === "timelapse"
+                    ? `${timelapseSpeed} SPEED`
+                    : activeId === "cinematic"
+                      ? `f/${aperture.toFixed(1)}`
+                      : activeId === "photo"
+                        ? `${t.modes.ratioPrefix} ${photoRatio}`
+                        : activeId === "filter"
+                          ? activeFilterName.toUpperCase()
+                          : activeMode.badge}
+                </span>
               </div>
 
-              {activeId === "photo" && (
+              <div className="relative flex h-56 items-center justify-center overflow-hidden border border-white/15 bg-[#08080a]">
                 <div
-                  className={`relative z-10 flex items-center justify-center border-2 border-[#CCFF00] bg-black/55 transition-all duration-300 ${
-                    photoRatio === "1:1"
-                      ? "h-40 w-40"
-                      : photoRatio === "16:9"
-                        ? "h-32 w-56"
-                        : photoRatio === "4:3"
-                          ? "h-40 w-52"
-                          : "h-48 w-[92%]"
-                  }`}
+                  className="absolute inset-0 transition-all duration-300"
+                  style={{
+                    filter:
+                      `${blurPixels > 0 ? `blur(${blurPixels}px)` : ""} ${
+                        activeId === "filter" ? FILTER_CSS[filterIndex] : ""
+                      }`.trim() || undefined,
+                  }}
                 >
-                  <span className="bg-black/85 px-3 py-1 font-mono text-xs font-extrabold text-[#CCFF00]">
-                    {photoRatio} • {activeMode.simLabel}
-                  </span>
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_25%,rgba(255,214,10,0.4),transparent_40%),radial-gradient(circle_at_24%_70%,rgba(56,189,248,0.32),transparent_44%),linear-gradient(160deg,#1a1b1f_0%,#09090b_100%)]" />
+                  <div className="absolute left-8 top-8 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,transparent_70%)]" />
                 </div>
-              )}
 
-              {activeId !== "photo" && (
-                <div className="relative z-10 flex flex-col items-center gap-2 border-2 border-white/40 bg-black/85 px-5 py-3.5 text-center">
-                  <div className="flex items-center gap-2">
-                    <SpikyStar className="h-4 w-4 text-[#CCFF00]" />
-                    <span className="font-mono text-xs font-extrabold tracking-wide text-white">
+                {activeId === "photo" && (
+                  <div
+                    className={`relative z-10 flex items-center justify-center border border-white/70 bg-black/40 transition-all duration-300 ${
+                      photoRatio === "1:1"
+                        ? "h-40 w-40"
+                        : photoRatio === "16:9"
+                          ? "h-32 w-56"
+                          : photoRatio === "4:3"
+                            ? "h-40 w-52"
+                            : "h-48 w-[92%]"
+                    }`}
+                  >
+                    <span className="bg-black/80 px-3 py-1 font-mono text-xs text-white">
+                      {photoRatio} • {activeMode.simLabel}
+                    </span>
+                  </div>
+                )}
+
+                {activeId !== "photo" && (
+                  <div className="relative z-10 flex flex-col items-center gap-1.5 border border-white/25 bg-black/75 px-5 py-3.5 text-center">
+                    <span className="font-mono text-xs font-semibold tracking-wide text-white">
                       {activeId === "cinematic"
                         ? `${activeMode.simLabel} • f/${aperture.toFixed(1)}`
                         : activeId === "timelapse"
@@ -252,136 +245,134 @@ export default function CameraModesSection() {
                             ? `${activeMode.simLabel}: ${activeFilterName}`
                             : activeMode.simLabel}
                     </span>
-                  </div>
-                  <span className="font-mono text-[11px] text-[#00F0FF]">
-                    {activeMode.simSub}
-                  </span>
-                </div>
-              )}
-
-              {activeId === "photo" && (
-                <div className="absolute bottom-2.5 right-2.5 z-20 border border-[#CCFF00] bg-black/80 px-2.5 py-1 font-mono text-[10px] font-bold text-[#CCFF00]">
-                  SmoothCam v5.0 • {activeMode.simSub}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4">
-              {activeId === "timelapse" && (
-                <div className="space-y-2">
-                  <div className="font-mono text-xs font-bold text-slate-300">
-                    {t.modes.chooseTimelapse}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {TIMELAPSE_SPEEDS.map((spd) => (
-                      <button
-                        key={spd}
-                        type="button"
-                        onClick={() => setTimelapseSpeed(spd)}
-                        className={`border px-3 py-1.5 font-mono text-xs font-extrabold transition-all ${
-                          timelapseSpeed === spd
-                            ? "border-[#CCFF00] bg-[#CCFF00] text-black"
-                            : "border-white/25 bg-black text-white hover:border-[#FF00FF]"
-                        }`}
-                      >
-                        {spd}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeId === "cinematic" && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono font-bold text-slate-300">
-                      {t.modes.apertureLabel}
+                    <span className="font-mono text-[11px] text-white/65">
+                      {activeMode.simSub}
                     </span>
-                    <span className="font-mono font-black text-[#CCFF00]">
-                      f/{aperture.toFixed(1)}
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min={1.4}
-                    max={16}
-                    step={0.2}
-                    value={aperture}
-                    onChange={(e) => setAperture(parseFloat(e.target.value))}
-                    aria-label={t.modes.apertureLabel}
-                    className="h-2 w-full cursor-pointer appearance-none bg-white/20 accent-[#CCFF00]"
-                  />
-                  <div className="flex justify-between font-mono text-[10px] text-[#00F0FF]">
-                    <span>{t.modes.apertureMin}</span>
-                    <span>{t.modes.apertureMax}</span>
-                  </div>
-                </div>
-              )}
-
-              {activeId === "photo" && (
-                <div className="space-y-2">
-                  <div className="font-mono text-xs font-bold text-slate-300">
-                    {t.modes.testRatio}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {PHOTO_RATIOS.map((r) => (
-                      <button
-                        key={r}
-                        type="button"
-                        onClick={() => setPhotoRatio(r)}
-                        className={`border px-3 py-1.5 font-mono text-xs font-extrabold transition-all ${
-                          photoRatio === r
-                            ? "border-[#CCFF00] bg-[#CCFF00] text-black"
-                            : "border-white/25 bg-black text-white hover:border-[#00F0FF]"
-                        }`}
-                      >
-                        {r}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeId === "filter" && (
-                <div className="space-y-2">
-                  <div className="font-mono text-xs font-bold text-slate-300">
-                    {t.modes.testFilter}
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {t.modes.filterNames.map((name, i) => (
-                      <button
-                        key={name}
-                        type="button"
-                        onClick={() => setFilterIndex(i)}
-                        className={`border px-2.5 py-2 font-mono text-xs font-extrabold transition-all ${
-                          filterIndex === i
-                            ? "border-[#FF00FF] bg-[#FF00FF] text-black"
-                            : "border-white/25 bg-black text-white hover:border-[#CCFF00]"
-                        }`}
-                      >
-                        {name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeId !== "timelapse" &&
-                activeId !== "cinematic" &&
-                activeId !== "photo" &&
-                activeId !== "filter" && (
-                  <div className="border border-white/20 bg-black/80 px-4 py-3 text-xs leading-relaxed text-slate-300">
-                    {t.modes.autoAuditNotePrefix}{" "}
-                    <strong className="text-[#CCFF00]">
-                      {activeMode.name}
-                    </strong>{" "}
-                    {t.modes.autoAuditNoteSuffix}
                   </div>
                 )}
+
+                {activeId === "photo" && (
+                  <div className="absolute bottom-2.5 right-2.5 z-20 border border-white/20 bg-black/80 px-2.5 py-1 font-mono text-[10px] text-white/85">
+                    SmoothCam v5.0 • {activeMode.simSub}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-4">
+                {activeId === "timelapse" && (
+                  <div className="space-y-2">
+                    <div className="font-mono text-xs text-white/75">
+                      {t.modes.chooseTimelapse}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {TIMELAPSE_SPEEDS.map((spd) => (
+                        <button
+                          key={spd}
+                          type="button"
+                          onClick={() => setTimelapseSpeed(spd)}
+                          className={`rounded-full border px-3 py-1 font-mono text-xs font-medium transition-colors ${
+                            timelapseSpeed === spd
+                              ? "border-white bg-white text-black"
+                              : "border-white/25 text-white/80 hover:border-white"
+                          }`}
+                        >
+                          {spd}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeId === "cinematic" && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono text-white/75">
+                        {t.modes.apertureLabel}
+                      </span>
+                      <span className="font-mono font-bold text-white">
+                        f/{aperture.toFixed(1)}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1.4}
+                      max={16}
+                      step={0.2}
+                      value={aperture}
+                      onChange={(e) => setAperture(parseFloat(e.target.value))}
+                      aria-label={t.modes.apertureLabel}
+                      className="h-1.5 w-full cursor-pointer appearance-none bg-white/25 accent-white"
+                    />
+                    <div className="flex justify-between font-mono text-[10px] text-white/60">
+                      <span>{t.modes.apertureMin}</span>
+                      <span>{t.modes.apertureMax}</span>
+                    </div>
+                  </div>
+                )}
+
+                {activeId === "photo" && (
+                  <div className="space-y-2">
+                    <div className="font-mono text-xs text-white/75">
+                      {t.modes.testRatio}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {PHOTO_RATIOS.map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          onClick={() => setPhotoRatio(r)}
+                          className={`rounded-full border px-3 py-1 font-mono text-xs font-medium transition-colors ${
+                            photoRatio === r
+                              ? "border-white bg-white text-black"
+                              : "border-white/25 text-white/80 hover:border-white"
+                          }`}
+                        >
+                          {r}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeId === "filter" && (
+                  <div className="space-y-2">
+                    <div className="font-mono text-xs text-white/75">
+                      {t.modes.testFilter}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {t.modes.filterNames.map((name, i) => (
+                        <button
+                          key={name}
+                          type="button"
+                          onClick={() => setFilterIndex(i)}
+                          className={`rounded-full border px-2.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                            filterIndex === i
+                              ? "border-white bg-white text-black"
+                              : "border-white/25 text-white/80 hover:border-white"
+                          }`}
+                        >
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeId !== "timelapse" &&
+                  activeId !== "cinematic" &&
+                  activeId !== "photo" &&
+                  activeId !== "filter" && (
+                    <div className="border border-white/15 bg-black/50 px-4 py-3 text-xs leading-relaxed text-white/75">
+                      {t.modes.autoAuditNotePrefix}{" "}
+                      <strong className="text-white">{activeMode.name}</strong>{" "}
+                      {t.modes.autoAuditNoteSuffix}
+                    </div>
+                  )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
