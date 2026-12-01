@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import {
   Instrument_Serif,
   JetBrains_Mono,
@@ -82,7 +81,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--bg)] font-sans text-[var(--fg)] antialiased transition-colors duration-300 selection:bg-[var(--fg)] selection:text-[var(--bg)]">
         {children}
-        <Analytics />
       </body>
     </html>
   );

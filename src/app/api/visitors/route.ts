@@ -78,16 +78,30 @@ async function resolveVisitorCount(mode: "get" | "hit"): Promise<number | null> 
 
 export async function GET() {
   const count = await resolveVisitorCount("get");
-  return NextResponse.json({
-    configured: count !== null,
-    count,
-  });
+  return NextResponse.json(
+    {
+      configured: count !== null,
+      count,
+    },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 export async function POST() {
   const count = await resolveVisitorCount("hit");
-  return NextResponse.json({
-    configured: count !== null,
-    count,
-  });
+  return NextResponse.json(
+    {
+      configured: count !== null,
+      count,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    }
+  );
 }

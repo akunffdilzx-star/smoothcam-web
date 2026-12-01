@@ -20,10 +20,14 @@ export default function FooterSection() {
 
   useEffect(() => {
     let active = true;
-    const sessionKey = "smoothcam_counted_visit";
+    const storageKey = "smoothcam_counted_at";
+    const dayMs = 24 * 60 * 60 * 1000;
     let alreadyCounted = false;
+
     try {
-      alreadyCounted = window.sessionStorage.getItem(sessionKey) === "1";
+      const raw = window.localStorage.getItem(storageKey);
+      const ts = raw ? Number(raw) : 0;
+      alreadyCounted = Number.isFinite(ts) && Date.now() - ts < dayMs;
     } catch {
       alreadyCounted = false;
     }
@@ -36,7 +40,7 @@ export default function FooterSection() {
         if (!active || !data) return;
         if (data.configured && !alreadyCounted) {
           try {
-            window.sessionStorage.setItem(sessionKey, "1");
+            window.localStorage.setItem(storageKey, String(Date.now()));
           } catch {
             // Ignore storage restriction
           }
