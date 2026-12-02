@@ -132,7 +132,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   id: {
     marquee: [
       "SMOOTHCAM v5.0 // LIQUID GLASS",
-      "RILIS 07 DESEMBER 2026 • 09:00 WIB",
+      "RILIS 04 DESEMBER 2026 • 09:00 WIB",
       "HORIZON LOCK 360°",
       "CINEMATIC BOKEH f/1.4–f/16",
       "ANDROID 8.0 – 16 • ±68 MB",
@@ -519,7 +519,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   en: {
     marquee: [
       "SMOOTHCAM v5.0 // LIQUID GLASS",
-      "RELEASING DEC 07, 2026 • 09:00 WIB (UTC+7)",
+      "RELEASING DEC 04, 2026 • 09:00 WIB (UTC+7)",
       "360° HORIZON LOCK",
       "REAL-TIME CINEMATIC BOKEH f/1.4–f/16",
       "ANDROID 8.0 – 16 • ~68 MB",
