@@ -32,13 +32,16 @@ export default function FooterSection() {
       alreadyCounted = false;
     }
 
-    fetch("/api/visitors", {
-      method: alreadyCounted ? "GET" : "POST",
-    })
+    const mode = alreadyCounted ? "get" : "hit";
+    fetch(
+      `https://countapi.mileshilliard.com/api/v1/${mode}/smoothcam_v5_liquid_glass_visits`
+    )
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { configured?: boolean; count?: number | null } | null) => {
+      .then((data: { value?: number | string | null } | null) => {
         if (!active || !data) return;
-        if (data.configured && !alreadyCounted) {
+        const parsed = Number(data.value);
+        if (!Number.isFinite(parsed)) return;
+        if (!alreadyCounted) {
           try {
             window.localStorage.setItem(storageKey, String(Date.now()));
           } catch {
@@ -46,8 +49,8 @@ export default function FooterSection() {
           }
         }
         setVisitorState({
-          configured: Boolean(data.configured),
-          count: typeof data.count === "number" ? data.count : null,
+          configured: true,
+          count: parsed,
         });
       })
       .catch(() => {

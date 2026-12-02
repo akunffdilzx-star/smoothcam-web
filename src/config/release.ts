@@ -31,16 +31,16 @@ export const TELEGRAM_CHANNEL_URL = "https://t.me/smoothcam";
 /**
  * Tanggal dan jam rilis resmi (menggunakan zona waktu WIB / UTC+7 / Asia/Jakarta).
  * Format ISO-8601 wajib menyertakan "+07:00" agar akurat di seluruh dunia.
- * Target: 4 Desember 2026 pukul 09:00 WIB.
+ * Target: 4 Desember 2026 pukul 15:00 WIB.
  */
-export const RELEASE_TIMESTAMP = "2026-12-04T09:00:00+07:00";
+export const RELEASE_TIMESTAMP = "2026-12-04T15:00:00+07:00";
 
 /**
  * Label teks tanggal rilis per bahasa.
  */
 export const RELEASE_DISPLAY_DATE = {
-  id: "4 Desember 2026 • 09:00 WIB",
-  en: "Dec 4, 2026 • 09:00 WIB (UTC+7)",
+  id: "4 Desember 2026 • 15:00 WIB",
+  en: "Dec 4, 2026 • 15:00 WIB (UTC+7)",
 } as const;
 
 /**
