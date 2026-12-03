@@ -25,7 +25,7 @@ export default function HeroSection() {
         <span aria-hidden="true">•</span>
         <span>v{APP_INFO.version}</span>
         <span aria-hidden="true">•</span>
-        <span>Android 8.0 – 16</span>
+        <span>Android 8.0 – 17</span>
       </div>
 
       {/* Center: Pure Superdesign Typographic Echo Stack (No clutter on first viewport) */}

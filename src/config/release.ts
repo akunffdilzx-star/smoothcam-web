@@ -58,8 +58,8 @@ export const APP_INFO = {
   fullName: "SmoothCam v5.0 (Liquid Glass)",
   version: "5.0",
   platform: {
-    id: "Android 8.0 (Oreo) – Android 16 terbaru",
-    en: "Android 8.0 (Oreo) – Latest Android 16",
+    id: "Android 8.0 (Oreo) – Android 17 terbaru",
+    en: "Android 8.0 (Oreo) – Latest Android 17",
   },
   apkSize: "±68 MB",
 } as const;

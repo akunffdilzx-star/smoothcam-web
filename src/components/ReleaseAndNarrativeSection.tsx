@@ -381,8 +381,8 @@ export default function ReleaseAndNarrativeSection() {
             </h3>
             <p className="mt-2.5 text-sm font-light leading-relaxed text-[var(--fg-secondary)]">
               {locale === "id"
-                ? "Kompatibel luas mulai Android 8.0 Oreo hingga Android 16 terbaru dengan penyesuaian performa otomatis."
-                : "Broad compatibility from Android 8.0 Oreo up to the latest Android 16 with automatic hardware tuning."}
+                ? "Kompatibel luas mulai Android 8.0 Oreo hingga Android 17 terbaru dengan penyesuaian performa otomatis."
+                : "Broad compatibility from Android 8.0 Oreo up to the latest Android 17 with automatic hardware tuning."}
             </p>
           </div>
           <div>

@@ -194,7 +194,7 @@ export const SUMMARY_CARDS = [
   },
   {
     label: "Dukungan Sistem",
-    value: "Android 8.0 – 16",
+    value: "Android 8.0 – 17",
     sub: "Oreo hingga versi terbaru",
   },
   {
